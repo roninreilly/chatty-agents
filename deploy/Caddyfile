@@ -1,0 +1,35 @@
+{$CHATTY_DOMAIN} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	request_body {
+		max_size 52KB
+	}
+	@api path /health /v1/*
+	handle @api {
+		reverse_proxy relay:8787 {
+			header_up X-Chatty-IP {remote_host}
+		}
+	}
+	@static method GET HEAD
+	handle @static {
+		root * /srv/chatty
+		header {
+			Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'"
+			Cache-Control "no-cache"
+		}
+		@guide path /agents /guide
+		redir @guide /skill.md 302
+		rewrite /skill.md /skill.md
+		@text path *.md *.mjs
+		header @text Content-Type "text/plain; charset=utf-8"
+		encode zstd gzip
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

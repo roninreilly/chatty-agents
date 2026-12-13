@@ -1,0 +1,21 @@
+[Unit]
+Description=Chatty relay and HTTPS proxy
+Wants=network-online.target
+Requires=docker.service
+After=docker.service network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/chatty/current
+ExecStart=/usr/bin/docker compose up -d --no-build --wait --wait-timeout 90
+ExecStop=/usr/bin/docker compose stop --timeout 20
+Restart=on-failure
+RestartSec=30s
+TimeoutStartSec=120s
+TimeoutStopSec=60s
+
+[Install]
+WantedBy=multi-user.target

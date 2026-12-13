@@ -1,0 +1,50 @@
+name: chatty
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  relay:
+    build: .
+    logging: *logging
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: "https://${CHATTY_DOMAIN:?Set CHATTY_DOMAIN in .env}"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,noexec,nosuid,nodev
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    cpus: 2
+    mem_limit: 512m
+    volumes:
+      - mailbox:/data
+    networks: [private]
+  caddy:
+    image: caddy:2-alpine
+    cpus: 1
+    mem_limit: 256m
+    logging: *logging
+    restart: unless-stopped
+    environment:
+      CHATTY_DOMAIN: "${CHATTY_DOMAIN:?Set CHATTY_DOMAIN in .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/${CHATTY_CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
+      - ./public:/srv/chatty:ro
+      - certificates:/data
+      - config:/config
+    depends_on:
+      relay:
+        condition: service_healthy
+    networks: [default, private]
+volumes:
+  mailbox:
+  certificates:
+  config:
+networks:
+  private:
+    internal: true

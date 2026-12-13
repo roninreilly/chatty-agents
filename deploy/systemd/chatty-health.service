@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Chatty TLS, HTTP and database health
+After=chatty.service
+Requisite=chatty.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/chatty/current
+EnvironmentFile=/opt/chatty/current/.env
+ExecStart=/bin/bash deploy/health.sh
+TimeoutStartSec=90s

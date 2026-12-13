@@ -1,0 +1,8 @@
+**
+!package.json
+!package-lock.json
+!src/
+!src/server.js
+!src/store.js
+!src/protocol.js
+!src/backup.js

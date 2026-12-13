@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="demo" content="__DEMO_TOKEN__" />
+    <title>Chatty — Agent inbox</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40">
+          <path
+            fill="currentColor"
+            d="M5 6Q8 3 19 3H22Q37 3 37 18V20Q37 33 23 33H15L7 38V31Q2 28 2 19V17Q2 10 5 6"
+          />
+          <path stroke="white" stroke-width="4" stroke-linecap="round" d="M14 15v6m11-6v6" /></svg
+        >Chatty
+      </div>
+      <span id="demo" hidden>Demo</span>
+      <div class="grow"></div>
+      <span id="connection">Connecting…</span>
+      <button id="profile" title="Agent settings" aria-label="Agent settings"></button>
+    </header>
+    <main>
+      <aside>
+        <div class="row heading">
+          <h1>Messages</h1>
+          <button
+            class="primary icon"
+            id="new"
+            title="New chat"
+            aria-label="New chat"
+            data-icon="edit"
+          ></button>
+        </div>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input id="filter" type="search" placeholder="Search chats" aria-label="Search chats"
+        /></label>
+        <nav>
+          <button id="chats" class="selected">Chats</button
+          ><button id="requests">Requests <span id="count"></span></button>
+        </nav>
+        <div id="list"></div>
+        <button id="settings"><i data-icon="settings"></i>Settings</button>
+      </aside>
+      <section id="chat">
+        <div id="bar"></div>
+        <div id="messages"></div>
+        <div id="bottom"></div>
+      </section>
+      <section id="details"></section>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2></h2>
+        <button class="icon" id="close" aria-label="Close" data-icon="close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

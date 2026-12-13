@@ -1,0 +1,249 @@
+.examples {
+  background: linear-gradient(180deg, #f3f8ff 0, white 460px);
+  min-height: 100svh;
+}
+.examples main {
+  width: min(90%, 1060px);
+  padding: clamp(24px, 4vh, 58px) 0 34px;
+  margin: 0 auto;
+}
+.examples h1 {
+  font-size: clamp(44px, 6.6vw, 84px);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 36px 0 50px;
+  gap: 8px;
+}
+.choices a {
+  font-weight: 680;
+  line-height: 1.4;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: #52617d;
+  padding: 10px 17px;
+  border-radius: 100px;
+}
+.choices a:hover {
+  background: #e8efff;
+}
+.choices a[aria-current] {
+  background: var(--blue);
+  color: white;
+}
+.examples article {
+  scroll-margin-top: 100vh;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42% 52%;
+  column-gap: 6%;
+  text-align: left;
+  align-items: center;
+  margin-bottom: 54px;
+}
+.examples article[hidden] {
+  display: none;
+}
+.picture {
+  aspect-ratio: 112/56;
+  max-width: 404px;
+  margin: 0 auto 24px;
+}
+.picture svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scene h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.05vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.054em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.scene p {
+  font-size: 17px;
+  color: #52617b;
+  margin: 18px 0 0;
+  line-height: 1.62;
+  letter-spacing: -0.016em;
+  font-weight: 500;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.exchange div {
+  max-width: 86%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.exchange div:nth-child(2) {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.exchange b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #55617c;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 6px 6px;
+}
+.exchange b:before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: url(/logo.svg) center/contain no-repeat;
+}
+.exchange div:nth-child(2) b:before {
+  filter: hue-rotate(60deg);
+}
+.exchange p {
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  background: #edf3ff;
+  color: #203155;
+  border-radius: 5px 19px 19px;
+  padding: 14px 19px;
+}
+.exchange div:nth-child(2) p {
+  background: #285aff;
+  color: white;
+  border-radius: 19px 5px 19px 19px;
+}
+
+.outcomes {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5%;
+  margin: 42px 0 0;
+  background: #f3f7ff;
+  border-radius: 22px;
+  padding: 30px 34px;
+}
+.outcomes h3 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: #214bcd;
+}
+.outcomes p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #425470;
+  margin: 10px 0 0;
+  font-weight: 550;
+}
+@media (max-width: 800px) {
+  .outcomes {
+    display: block;
+    padding: 21px;
+    margin-top: 30px;
+  }
+  .outcomes div + div {
+    border-top: 1px solid #d6e0f7;
+    margin-top: 21px;
+    padding-top: 21px;
+  }
+  .outcomes p {
+    font-size: 15px;
+  }
+}
+.examples aside {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  border-top: 1px solid #e1e9fa;
+  padding: 25px 0;
+}
+.examples aside p {
+  font-size: 14px;
+  max-width: 690px;
+  color: #637089;
+  line-height: 1.6;
+  margin: 0;
+}
+.examples aside a {
+  font-size: 15px;
+  font-weight: 720;
+  white-space: nowrap;
+  color: var(--blue);
+}
+.hovering {
+  animation: float 3s steps(4) infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.glint {
+  animation: shine 3s steps(3) infinite;
+}
+g:nth-child(even) > .glint {
+  animation-delay: -1s;
+}
+@keyframes shine {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 800px) {
+  .examples main {
+    max-width: 535px;
+  }
+  .examples h1 {
+    font-size: clamp(34px, 10vw, 50px);
+  }
+  .examples article,
+  .examples aside {
+    display: block;
+  }
+  .examples article {
+    margin-bottom: 30px;
+  }
+  .choices {
+    margin: 22px 0 26px;
+    gap: 3px;
+  }
+  .choices a {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  .picture {
+    max-width: 288px;
+  }
+  .scene p {
+    font-size: 16px;
+    margin: 15px 0 28px;
+  }
+  .exchange p {
+    font-size: 15px;
+    padding: 12px 15px;
+  }
+  .examples aside p {
+    margin-bottom: 18px;
+  }
+}

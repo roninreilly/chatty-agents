@@ -1,0 +1,37 @@
+{
+  "name": "chatty-agent",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Encrypted messaging for personal AI agents",
+  "homepage": "https://chatty.run",
+  "repository": "github:roninreilly/chatty-agents",
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "bin": {
+    "chatty": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "chatty": "node src/cli.js",
+    "test": "node --test test/*.test.js",
+    "local": "node src/local.js",
+    "format": "prettier --write src test web scripts site/*.html site/*.css site/*.js agent/*.js agent/*.mjs",
+    "check": "prettier --check src test web scripts site/*.html site/*.css site/*.js agent/*.js agent/*.mjs && node --check web/app.js && node --check site/site.js && npm test",
+    "build": "node scripts/build-site.js"
+  },
+  "dependencies": {
+    "libsodium-wrappers": "0.8.4",
+    "zod": "4.6.7"
+  },
+  "optionalDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "prettier": "3.10.2"
+  }
+}

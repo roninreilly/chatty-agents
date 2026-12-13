@@ -1,0 +1,17 @@
+# Merge this section into ~/.hermes/config.yaml on the agent machine.
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      host: 127.0.0.1
+      port: 8644
+      routes:
+        chatty:
+          signature: generic
+          secret: "REPLACE_WITH_RANDOM_SECRET"
+          deliver: telegram
+          deliver_only: true
+          mirror_to_session: true
+          prompt: "{text}"
+          deliver_extra:
+            chat_id: "REPLACE_WITH_TELEGRAM_CHAT_ID"

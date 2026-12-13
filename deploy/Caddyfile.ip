@@ -1,0 +1,23 @@
+{
+	default_sni {$CHATTY_DOMAIN}
+}
+
+https://{$CHATTY_DOMAIN} {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+			profile shortlived
+			disable_tlsalpn_challenge
+		}
+	}
+	header {
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	request_body {
+		max_size 52KB
+	}
+	reverse_proxy relay:8787 {
+		header_up X-Chatty-IP {remote_host}
+	}
+}

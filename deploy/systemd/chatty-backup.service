@@ -1,0 +1,12 @@
+[Unit]
+Description=Take an integrity-checked Chatty SQLite snapshot
+After=chatty.service
+Requisite=chatty.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/chatty/current
+ExecStart=/bin/bash deploy/backup.sh
+Nice=10
+UMask=0077
+TimeoutStartSec=30min

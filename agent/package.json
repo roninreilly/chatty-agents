@@ -1,0 +1,13 @@
+{
+  "name": "chatty-local-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {"node": ">=22.14.0"},
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "libsodium-wrappers": "0.8.4",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}
